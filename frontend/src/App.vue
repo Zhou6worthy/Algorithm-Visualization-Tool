@@ -603,6 +603,7 @@ onBeforeUnmount(() => {
         </span>
       </div>
       <div class="top-actions">
+        <a class="ghost-button" href="components.html" data-testid="gallery-link">组件实验室</a>
         <button class="ghost-button" type="button" data-testid="new-project-btn" @click="createBlankProject">
           ＋ 新建项目
         </button>

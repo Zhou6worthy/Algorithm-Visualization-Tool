@@ -7,6 +7,10 @@
 
 ## 架构
 
+- [M7 架构设计：AI 自动算法分析与可视化生成](architecture/M7_ARCHITECTURE.md)
+- [M7 实施计划](architecture/M7_IMPLEMENTATION_PLAN.md)
+- [M7 架构决策记录](architecture/M7_ARCHITECTURE_DECISIONS.md)
+- [M6 架构审查与组件实施清单](architecture/M6_ARCHITECTURE_REVIEW.md)
 - [M5 架构审查与第二算法选择](architecture/M5_ARCHITECTURE_REVIEW.md)
 - [M3 架构分析](architecture/M3_ARCHITECTURE.md)
 - [项目早期设计说明](architecture/PROJECT.md)
@@ -15,6 +19,12 @@
 
 ## 实施报告
 
+- [M7 架构阶段报告](reports/M7_ARCHITECTURE_REPORT.md)
+- [M7 预实施审查修订报告](reports/M7_PRE_IMPLEMENTATION_REVIEW.md)
+- [M7 最终文档一致性审查报告](reports/M7_FINAL_DOCUMENT_REVIEW.md)
+- [M7 实施报告（M7-1/M7-2/M7-3）](reports/M7_IMPLEMENTATION_REPORT.md)
+- [项目交接文档](reports/PROJECT_HANDOVER.md)
+- [M6 实施报告：通用组件体系](reports/M6_IMPLEMENTATION_REPORT.md)
 - [M5 实施报告](reports/M5_IMPLEMENTATION_REPORT.md)
 - [M4 实施报告](reports/M4_IMPLEMENTATION_REPORT.md)
 - [M3-6～M3-8 实施报告](reports/M3_6_TO_M3_8_IMPLEMENTATION_REPORT.md)

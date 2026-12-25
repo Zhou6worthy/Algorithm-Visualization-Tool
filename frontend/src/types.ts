@@ -97,6 +97,9 @@ export interface ArrayState {
   found_index?: number | null;
   aux?: unknown[] | null;
   found_indices?: number[];
+  selected_indices?: number[];
+  visited_indices?: number[];
+  inactive_indices?: number[];
 }
 
 export interface DictEntryView {
@@ -121,10 +124,144 @@ export interface VariableView {
   truncated?: boolean;
 }
 
+export interface StringState {
+  value: string;
+  name?: string;
+  pointers?: Record<string, number>;
+  active_range?: number[] | null;
+  matched_indices?: number[];
+  active_indices?: number[];
+  pattern?: string | null;
+  note?: string | null;
+}
+
+export interface LinkedListNodeState {
+  id: string;
+  value: unknown;
+  next?: string | null;
+  prev?: string | null;
+  x?: number;
+  highlighted?: boolean;
+}
+
+export interface LinkedListState {
+  nodes: LinkedListNodeState[];
+  head?: string | null;
+  pointers?: Record<string, string | null>;
+  current?: string | null;
+  visited?: string[];
+  title?: string;
+}
+
+export interface StackState {
+  name?: string;
+  items: unknown[];
+  top?: number | null;
+  pushed_index?: number | null;
+  popped_value?: unknown;
+}
+
+export interface QueueState {
+  name?: string;
+  items: unknown[];
+  front?: number;
+  rear?: number | null;
+  enqueued_index?: number | null;
+  dequeued_value?: unknown;
+  deque?: boolean;
+}
+
+export interface SetState {
+  name?: string;
+  items: string[];
+  lookup_key?: string | null;
+  lookup_status?: "hit" | "miss" | null;
+  highlighted?: string[];
+}
+
+export interface CustomState {
+  heading?: string;
+  note?: string;
+  reason?: string;
+}
+
+export interface CallStackFrameState {
+  id: string;
+  function: string;
+  line?: number | null;
+  locals?: Record<string, string>;
+  parent_id?: string | null;
+}
+
+export interface CallStackState {
+  frames: CallStackFrameState[];
+}
+
+export interface PointerView {
+  name: string;
+  index?: number | string | null;
+  target?: string | null;
+  label?: string;
+  kind?: "array" | "linked_list" | "tree" | "graph" | "generic";
+}
+
+export interface Annotation {
+  id?: string;
+  target?: string;
+  text: string;
+  kind?: "info" | "warning" | "step" | "complexity";
+}
+
 export interface VisualState {
   kind: string;
   array?: ArrayState | null;
   dict_state?: DictState | null;
+  string?: StringState | null;
+  linked_list?: LinkedListState | null;
+  stack?: StackState | null;
+  queue?: QueueState | null;
+  set_state?: SetState | null;
+  custom?: CustomState | null;
+  call_stack?: CallStackState | null;
+  tree?: {
+    nodes: Array<{
+      id: string;
+      value: unknown;
+      left?: string | null;
+      right?: string | null;
+      parent?: string | null;
+      depth?: number;
+      x?: number;
+    }>;
+    root?: string | null;
+    visited?: string[];
+    current?: string | null;
+    frontier?: string[];
+  } | null;
+  graph?: {
+    nodes: Array<{ id: string; label?: string; x?: number; y?: number }>;
+    edges: Array<{ source: string; target: string; weight?: number; directed?: boolean; active?: boolean }>;
+    visited?: string[];
+    frontier?: string[];
+    distances?: Record<string, number>;
+    current?: string | null;
+    path?: string[];
+  } | null;
+  matrix?: {
+    rows: number;
+    cols: number;
+    table: unknown[][];
+    row_headers?: string[];
+    col_headers?: string[];
+    current?: number[] | null;
+    dependencies?: number[][];
+    path?: number[][];
+    highlight?: number[][];
+    legend?: string[];
+    cell_notes?: Record<string, string>;
+  } | null;
+  pointers?: PointerView[];
+  annotations?: Annotation[];
   variables?: VariableView[];
   note?: string | null;
 }
@@ -242,4 +379,30 @@ export interface ClassroomEnvelope {
 export interface ApiError {
   detail?: string;
   message?: string;
+}
+
+export interface ComponentCapability {
+  component_kind: string;
+  component_name: string;
+  category: "structure" | "operation" | "execution" | "teaching" | "support";
+  supported_structures: string[];
+  supported_operations: string[];
+  required_data: string[];
+  optional_data: string[];
+  supported_highlights: string[];
+  layout_requirements: {
+    preferred_slot: string;
+    aspect: "wide" | "square" | "tall" | "free";
+    can_share_row: boolean;
+    min_width_ratio: number;
+  };
+  example_usage: string;
+  protocol_version: string;
+  description: string;
+  implemented: boolean;
+  exclusive_group?: string | null;
+  required_inputs?: string[];
+  compatible_components?: string[];
+  projection_sources?: string[];
+  composition_constraints?: Record<string, unknown>;
 }

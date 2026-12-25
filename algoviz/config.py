@@ -89,6 +89,7 @@ class Settings:
     deepseek_base_url: str = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
     deepseek_model: str = os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
     ai_mode: str = os.getenv("ALGOVIZ_AI_MODE", "auto").lower()
+    m7_analysis_enabled: bool = _bool(os.getenv("ALGOVIZ_M7_ANALYSIS"), False)
     tts_provider: str = os.getenv("ALGOVIZ_TTS_PROVIDER", "edge").lower()
     voice: str = os.getenv("ALGOVIZ_VOICE", "zh-CN-XiaoxiaoNeural")
     tts_rate: str = os.getenv("ALGOVIZ_TTS_RATE", "+0%")

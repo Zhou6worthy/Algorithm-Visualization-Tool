@@ -1,5 +1,9 @@
+import { resolve } from "node:path";
+import { fileURLToPath, URL } from "node:url";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
+
+const root = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig({
   plugins: [vue()],
@@ -17,5 +21,11 @@ export default defineConfig({
     outDir: "../algoviz/api/static/workbench",
     emptyOutDir: true,
     sourcemap: false,
+    rollupOptions: {
+      input: {
+        main: resolve(root, "index.html"),
+        components: resolve(root, "components.html"),
+      },
+    },
   },
 });

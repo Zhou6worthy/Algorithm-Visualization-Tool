@@ -153,6 +153,12 @@ class SemanticKind(str, Enum):
     RETURN = "return"
     COMPLETE = "complete"
     GENERIC_LINE = "generic_line"
+    # M7-1 扩展：栈/集合/区间操作的明确语义（旧 trace 不受影响）。
+    STACK_PUSH = "stack_push"
+    STACK_POP = "stack_pop"
+    SET_ADD = "set_add"
+    SET_REMOVE = "set_remove"
+    RANGE_UPDATE = "range_update"
 
 
 class SemanticOperation(StrictModel):

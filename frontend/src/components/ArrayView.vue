@@ -1,14 +1,26 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import type { AnimationStep } from "../types";
+import type { AnimationStep, VisualState } from "../types";
+import { fmt, optionString } from "./state";
 
-const props = defineProps<{ step: AnimationStep | null }>();
+const props = defineProps<{
+  step: AnimationStep | null;
+  state?: VisualState | null;
+  options?: Record<string, unknown>;
+}>();
 
-const array = computed(() => props.step?.state_after.array ?? null);
+const array = computed(() => props.state?.array ?? props.step?.state_after.array ?? null);
 const values = computed(() => array.value?.values ?? []);
 const found = computed(() => new Set(array.value?.found_indices ?? []));
+const selected = computed(() => new Set(array.value?.selected_indices ?? []));
+const visited = computed(() => new Set(array.value?.visited_indices ?? []));
+const inactive = computed(() => new Set(array.value?.inactive_indices ?? []));
 const pointers = computed(() => array.value?.pointers ?? {});
 const activeRange = computed(() => array.value?.active_range ?? null);
+const options = computed(() => props.options ?? {});
+const activePointer = computed(() => optionString(options.value, "active_pointer", ""));
+const emptyText = computed(() => optionString(options.value, "empty_text", "空数组"));
+const foundText = computed(() => optionString(options.value, "found_text", "已找到"));
 
 function isInRange(index: number): boolean {
   const range = activeRange.value;
@@ -16,33 +28,31 @@ function isInRange(index: number): boolean {
   return index >= range[0] && index <= range[1];
 }
 
-function fmt(value: unknown): string {
-  if (value === null || value === undefined) return "—";
-  if (typeof value === "string") return value;
-  try {
-    return JSON.stringify(value);
-  } catch {
-    return String(value);
-  }
-}
-
 function pointerLabels(index: number): string[] {
   return Object.entries(pointers.value)
     .filter(([, value]) => Number(value) === index)
-    .map(([name, value]) => `${name} = ${fmt(value)}`);
+    .map(([name]) => `${name} = ${index}`);
 }
+
+const hasActivePointer = computed(() => {
+  if (!activePointer.value) return false;
+  return Object.values(pointers.value).some((value) => Number(value) >= 0);
+});
 </script>
 
 <template>
-  <div class="array-wrap">
+  <div class="array-wrap" data-testid="array-view" :data-array-length="values.length">
     <div v-if="values.length" class="array-cells">
       <div
         v-for="(value, index) in values"
         :key="index"
         class="array-cell"
         :class="{
-          active: pointerLabels(index).length,
+          active: pointerLabels(index).length || (hasActivePointer && pointers[activePointer] === index),
+          selected: selected.has(index),
+          visited: visited.has(index),
           found: found.has(index),
+          inactive: inactive.has(index),
           'in-range': activeRange && isInRange(index),
           'outside-range': activeRange && !isInRange(index),
         }"
@@ -54,8 +64,15 @@ function pointerLabels(index: number): string[] {
         <span class="array-index">{{ index }}</span>
       </div>
     </div>
-    <div v-else class="empty-state">空数组</div>
-    <div v-if="array?.target !== null && array?.target !== undefined" class="array-target">
+    <div v-else class="empty-state">{{ emptyText }}</div>
+    <div v-if="found.size" class="array-found" data-testid="array-found">
+      {{ foundText }}：{{ [...found].join(", ") }}
+    </div>
+    <div
+      v-if="array?.target !== null && array?.target !== undefined"
+      class="array-target"
+      data-testid="array-target"
+    >
       target = {{ fmt(array.target) }}
     </div>
   </div>

@@ -1,18 +1,33 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import type { AnimationStep } from "../types";
+import type { AnimationStep, VisualState } from "../types";
+import { optionString } from "./state";
 
-const props = defineProps<{ step: AnimationStep | null }>();
+const props = defineProps<{
+  step: AnimationStep | null;
+  state?: VisualState | null;
+  options?: Record<string, unknown>;
+}>();
 
-const array = computed(() => props.step?.state_after.array ?? null);
+const array = computed(() => props.state?.array ?? props.step?.state_after.array ?? null);
 const pointers = computed(() => array.value?.pointers ?? {});
 const activeRange = computed(() => array.value?.active_range ?? null);
-const hasRange = computed(() => Array.isArray(activeRange.value) && activeRange.value.length === 2 && activeRange.value[0] <= activeRange.value[1]);
-const rangeLabel = computed(() => {
-  if (!hasRange.value || !activeRange.value) return "空区间";
+const hasRange = computed(
+  () =>
+    Array.isArray(activeRange.value) &&
+    activeRange.value.length === 2 &&
+    activeRange.value[0] <= activeRange.value[1],
+);
+const options = computed(() => props.options ?? {});
+const emptyText = computed(() => optionString(options.value, "empty_text", "搜索区间为空"));
+const rangeLabel = computed(() => optionString(options.value, "range_label", "active range"));
+const rangeText = computed(() => {
+  if (!hasRange.value || !activeRange.value) return emptyText.value;
   return `[${activeRange.value[0]}, ${activeRange.value[1]}]`;
 });
-const rangeSize = computed(() => (hasRange.value && activeRange.value ? activeRange.value[1] - activeRange.value[0] + 1 : 0));
+const rangeSize = computed(() =>
+  hasRange.value && activeRange.value ? activeRange.value[1] - activeRange.value[0] + 1 : 0,
+);
 const left = computed(() => pointers.value.left ?? "—");
 const right = computed(() => pointers.value.right ?? "—");
 const mid = computed(() => pointers.value.mid ?? "—");
@@ -24,10 +39,10 @@ const midValue = computed(() => {
 </script>
 
 <template>
-  <div class="search-range">
+  <div class="search-range" data-testid="search-range-view" :data-range-size="rangeSize">
     <div class="range-headline" data-testid="search-range-label">
-      <span class="range-kicker">active range</span>
-      <strong>{{ rangeLabel }}</strong>
+      <span class="range-kicker">{{ rangeLabel }}</span>
+      <strong>{{ rangeText }}</strong>
       <span class="range-size">{{ rangeSize }} 个候选</span>
     </div>
     <div class="range-track">

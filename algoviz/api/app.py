@@ -22,8 +22,13 @@ from ..jobs.worker import BatchRunner
 from ..pipeline import Pipeline
 from ..protocol.teaching import RenderOptions, TaskSpec
 from ..workbench.api import create_workbench_router
+from ..workbench.analysis_api import create_analysis_router
 from ..workbench.service import WorkbenchRunService
 from ..workbench.store import WorkbenchStore
+from ..components.api import create_component_router
+from ..analysis.review import AnalysisReviewService
+from ..analysis.service import AnalysisService
+from ..analysis.store import AnalysisStore
 
 
 class GenerateRequest(BaseModel):
@@ -63,6 +68,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         yield
         workbench_service.close()
         workbench_store.close()
+        analysis_store.close()
 
     app = FastAPI(
         title="AlgoViz · AI 算法可视化视频工厂",
@@ -82,6 +88,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.workbench_store = workbench_store
     app.state.workbench_service = workbench_service
     app.include_router(create_workbench_router(workbench_store, workbench_service))
+    app.include_router(create_component_router())
+
+    # M7 分析（feature flag 默认关闭；off 时 /analyses* 返回 404）。
+    analysis_store = AnalysisStore(settings.workbench_db_path)
+    analysis_service = AnalysisService(analysis_store, settings=settings)
+    analysis_review = AnalysisReviewService(analysis_store)
+    app.state.analysis_store = analysis_store
+    app.state.analysis_service = analysis_service
+    app.state.analysis_review = analysis_review
+    app.include_router(create_analysis_router(analysis_store, analysis_service, analysis_review, settings))
 
     @app.get("/health")
     def health() -> dict:
@@ -294,6 +310,14 @@ p{{color:#9aa9c2;font-size:14px}}
             return workbench_index.read_text(encoding="utf-8")
         return (static_dir / "index.html").read_text(encoding="utf-8")
 
+    @app.get("/components", response_class=HTMLResponse)
+    @app.get("/components.html", response_class=HTMLResponse)
+    def components_index() -> str:
+        components = static_dir / "workbench" / "components.html"
+        if components.exists():
+            return components.read_text(encoding="utf-8")
+        return "<h1>组件实验室尚未构建</h1><p>请先运行 <code>npm run build</code>。</p>"
+
     @app.get("/legacy", response_class=HTMLResponse)
     def legacy_index() -> str:
         return (static_dir / "index.html").read_text(encoding="utf-8")
@@ -307,6 +331,7 @@ p{{color:#9aa9c2;font-size:14px}}
             "legacy_gui": "/legacy",
             "docs": "/docs",
             "gallery": "/gallery",
+            "components": "/components",
             "endpoints": [
                 "/health",
                 "/api/v1/algorithms",
@@ -322,6 +347,8 @@ p{{color:#9aa9c2;font-size:14px}}
                 "/api/v1/workbench/projects/{project_id}/runs",
                 "/api/v1/workbench/runs/{run_id}",
                 "/api/v1/workbench/runs/{run_id}/classroom",
+                "/api/v1/components",
+                "/api/v1/components/{kind}",
             ],
         }
 

@@ -164,6 +164,7 @@ async def run() -> int:
     }
     started = time.time()
     server: subprocess.Popen | None = None
+    edge: subprocess.Popen | None = None
     cdp: Cdp | None = None
     profile_dir: Path | None = None
     try:
@@ -212,6 +213,8 @@ async def run() -> int:
                 "--no-first-run",
                 "--no-default-browser-check",
                 "--disable-extensions",
+                "--no-sandbox",
+                "--disable-gpu-sandbox",
                 "--remote-allow-origins=*",
                 f"--remote-debugging-port={CDP_PORT}",
                 f"--user-data-dir={profile_dir}",
@@ -573,6 +576,12 @@ async def run() -> int:
                 pass
         if profile_dir is not None:
             shutil.rmtree(profile_dir, ignore_errors=True)
+        if edge is not None:
+            edge.terminate()
+            try:
+                edge.wait(timeout=8)
+            except subprocess.TimeoutExpired:
+                edge.kill()
         if server is not None:
             server.terminate()
             try:

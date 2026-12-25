@@ -14,17 +14,41 @@ from .events import StrictModel
 
 
 class ComponentKind(str, Enum):
-    """可复用的视觉组件类型。"""
+    """可复用的视觉组件类型。
+
+    M6 扩展的 kind 对应前端 ``visualComponentRegistry`` 中的真实组件；
+    后端 Manim Registry 只注册已经实现的 Manim 组件，两者不必一一对应。
+    """
 
     ARRAY = "array"
     HASH_MAP = "hash_map"
     CODE = "code"
     VARIABLES = "variables"
     SEARCH_RANGE = "search_range"
+    # P1：常见线性结构
+    STRING = "string"
+    MATRIX = "matrix"
+    LINKED_LIST = "linked_list"
+    STACK = "stack"
+    QUEUE = "queue"
+    DEQUE = "deque"
+    SET = "set"
+    POINTERS = "pointers"
+    OPERATION = "operation"
+    # P2：树与图
     TREE = "tree"
+    BINARY_TREE = "binary_tree"
+    HEAP = "heap"
     GRAPH = "graph"
+    DIRECTED_GRAPH = "directed_graph"
+    WEIGHTED_GRAPH = "weighted_graph"
+    # P3：算法专用表达
+    SLIDING_WINDOW = "sliding_window"
+    TWO_POINTERS = "two_pointers"
     DP_TABLE = "dp_table"
     CALL_STACK = "call_stack"
+    RECURSION_TREE = "recursion_tree"
+    PATH = "path"
     CUSTOM = "custom"
 
 
@@ -64,9 +88,13 @@ class ComponentSpec(StrictModel):
 
 
 class VisualPlan(StrictModel):
-    """一次教学演示的组件组合与槽位声明。"""
+    """一次教学演示的组件组合与槽位声明。
 
-    schema_version: Literal["0.1"] = "0.1"
+    0.1 是 M3～M5 的既有计划；0.2 增加 M6 组件种类，但字段结构不变。
+    旧计划仍可直接读取，新 Profile 默认写 0.2。
+    """
+
+    schema_version: Literal["0.1", "0.2"] = "0.2"
     components: list[ComponentSpec] = Field(min_length=1)
     slots: dict[str, LayoutBox] = Field(min_length=1)
     theme: str = "dark"
