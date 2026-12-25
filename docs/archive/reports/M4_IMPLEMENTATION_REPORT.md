@@ -377,17 +377,17 @@ steps_total = 56
 
 机器结果：
 
-- [browser_check.json](<../../output/m4/browser_check.json>)
+- [browser_check.json](<../../../output/m4/browser_check.json>)
 
 截图：
 
-- [01 初始工作台](<../../output/m4/screenshots/01_welcome.png>)
-- [02 题目、代码与测试用例](<../../output/m4/screenshots/02_problem_and_cases.png>)
-- [03 真实执行完成](<../../output/m4/screenshots/03_after_execution.png>)
-- [04 命中步骤与参考答案](<../../output/m4/screenshots/04_hit_and_hint.png>)
-- [05 切换 Case 2](<../../output/m4/screenshots/05_case_switch.png>)
-- [06 刷新后恢复](<../../output/m4/screenshots/06_after_refresh.png>)
-- [关键截图拼图](<../../output/m4/screenshots/contact_sheet.png>)
+- [01 初始工作台](<../../../output/m4/screenshots/01_welcome.png>)
+- [02 题目、代码与测试用例](<../../../output/m4/screenshots/02_problem_and_cases.png>)
+- [03 真实执行完成](<../../../output/m4/screenshots/03_after_execution.png>)
+- [04 命中步骤与参考答案](<../../../output/m4/screenshots/04_hit_and_hint.png>)
+- [05 切换 Case 2](<../../../output/m4/screenshots/05_case_switch.png>)
+- [06 刷新后恢复](<../../../output/m4/screenshots/06_after_refresh.png>)
+- [关键截图拼图](<../../../output/m4/screenshots/contact_sheet.png>)
 
 ## 8. 持久化与运行管理
 
@@ -428,16 +428,16 @@ mean RGB diff = [0.0, 0.0, 0.0]
 diff bbox = null
 ```
 
-证据：[m2_regression.json](<../../output/m4/m2_regression.json>)
+证据：[m2_regression.json](<../../../output/m4/m2_regression.json>)
 
 M2 产物仍存在：
 
-- [函数版 overview.mp4](<../../output/m2/two_sum_function/overview.mp4>)
-- [函数版 step_by_step.mp4](<../../output/m2/two_sum_function/step_by_step.mp4>)
-- [函数版 interactive.html](<../../output/m2/two_sum_function/interactive.html>)
-- [类版 overview.mp4](<../../output/m2/two_sum_class/overview.mp4>)
-- [类版 step_by_step.mp4](<../../output/m2/two_sum_class/step_by_step.mp4>)
-- [类版 interactive.html](<../../output/m2/two_sum_class/interactive.html>)
+- [函数版 overview.mp4](<../../../output/m2/two_sum_function/overview.mp4>)
+- [函数版 step_by_step.mp4](<../../../output/m2/two_sum_function/step_by_step.mp4>)
+- [函数版 interactive.html](<../../../output/m2/two_sum_function/interactive.html>)
+- [类版 overview.mp4](<../../../output/m2/two_sum_class/overview.mp4>)
+- [类版 step_by_step.mp4](<../../../output/m2/two_sum_class/step_by_step.mp4>)
+- [类版 interactive.html](<../../../output/m2/two_sum_class/interactive.html>)
 
 ### M3-8 回归
 
@@ -451,7 +451,7 @@ M2 产物仍存在：
 
 M3-8 课堂 HTML 仍是独立离线文件：
 
-- [output/m3_8/classroom.html](<../../output/m3_8/classroom.html>)
+- [output/m3_8/classroom.html](<../../../output/m3_8/classroom.html>)
 
 ### 接口/页面兼容
 

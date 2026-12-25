@@ -408,9 +408,9 @@ tests/test_m1_execution.py tests/test_m2_teaching.py  17 passed
 
 生成产物：
 
-- [classroom.html](<../../output/m3_8/classroom.html>)
-- [classroom_deck.json](<../../output/m3_8/classroom_deck.json>)
-- [summary.json](<../../output/m3_8/summary.json>)
+- [classroom.html](<../../../output/m3_8/classroom.html>)
+- [classroom_deck.json](<../../../output/m3_8/classroom_deck.json>)
+- [summary.json](<../../../output/m3_8/summary.json>)
 
 ## 9. 浏览器真实交互验证
 
@@ -454,18 +454,18 @@ elapsed 13.35s
 
 关键截图：
 
-- [正常用例 · 查询未命中](<../../output/m3_8/screenshots/01_normal_miss.png>)
-- [命中返回 · 展开参考答案](<../../output/m3_8/screenshots/02_normal_hit_hint.png>)
-- [播放中切到 Case 2 · 初始状态](<../../output/m3_8/screenshots/03_case2_initial_after_switch.png>)
-- [Case 2 自动播放](<../../output/m3_8/screenshots/04_case2_auto_playing.png>)
-- [切回 Case 1 · 状态恢复](<../../output/m3_8/screenshots/05_case1_restored.png>)
-- [自动播放到末尾 · 复杂度提示](<../../output/m3_8/screenshots/06_auto_complete.png>)
-- [无轨迹用例 · 错误但不伪造](<../../output/m3_8/screenshots/07_invalid_case.png>)
-- [关键截图拼图](<../../output/m3_8/screenshots/contact_sheet.png>)
+- [正常用例 · 查询未命中](<../../../output/m3_8/screenshots/01_normal_miss.png>)
+- [命中返回 · 展开参考答案](<../../../output/m3_8/screenshots/02_normal_hit_hint.png>)
+- [播放中切到 Case 2 · 初始状态](<../../../output/m3_8/screenshots/03_case2_initial_after_switch.png>)
+- [Case 2 自动播放](<../../../output/m3_8/screenshots/04_case2_auto_playing.png>)
+- [切回 Case 1 · 状态恢复](<../../../output/m3_8/screenshots/05_case1_restored.png>)
+- [自动播放到末尾 · 复杂度提示](<../../../output/m3_8/screenshots/06_auto_complete.png>)
+- [无轨迹用例 · 错误但不伪造](<../../../output/m3_8/screenshots/07_invalid_case.png>)
+- [关键截图拼图](<../../../output/m3_8/screenshots/contact_sheet.png>)
 
 机器可读结果：
 
-- [browser_check.json](<../../output/m3_8/browser_check.json>)
+- [browser_check.json](<../../../output/m3_8/browser_check.json>)
 
 ## 10. M2 单用例兼容性回归
 
@@ -486,18 +486,18 @@ elapsed 13.35s
 
 M2 产物仍有效：
 
-- [函数版 interactive.html](<../../output/m2/two_sum_function/interactive.html>)
-- [函数版 overview.mp4](<../../output/m2/two_sum_function/overview.mp4>)
-- [函数版 step_by_step.mp4](<../../output/m2/two_sum_function/step_by_step.mp4>)
-- [类版 interactive.html](<../../output/m2/two_sum_class/interactive.html>)
-- [类版 overview.mp4](<../../output/m2/two_sum_class/overview.mp4>)
-- [类版 step_by_step.mp4](<../../output/m2/two_sum_class/step_by_step.mp4>)
-- [M2 summary.json](<../../output/m2/summary.json>)
+- [函数版 interactive.html](<../../../output/m2/two_sum_function/interactive.html>)
+- [函数版 overview.mp4](<../../../output/m2/two_sum_function/overview.mp4>)
+- [函数版 step_by_step.mp4](<../../../output/m2/two_sum_function/step_by_step.mp4>)
+- [类版 interactive.html](<../../../output/m2/two_sum_class/interactive.html>)
+- [类版 overview.mp4](<../../../output/m2/two_sum_class/overview.mp4>)
+- [类版 step_by_step.mp4](<../../../output/m2/two_sum_class/step_by_step.mp4>)
+- [M2 summary.json](<../../../output/m2/summary.json>)
 
 关键帧对比：
 
-- 新帧：[function step6](<../../output/m3_8/m2_after/function_step6.png>)、[function step7](<../../output/m3_8/m2_after/function_step7.png>)、[class step6](<../../output/m3_8/m2_after/class_step6.png>)、[class step7](<../../output/m3_8/m2_after/class_step7.png>)
-- 零像素差异证据：[m2_regression.json](<../../output/m3_8/m2_regression.json>)
+- 新帧：[function step6](<../../../output/m3_8/m2_after/function_step6.png>)、[function step7](<../../../output/m3_8/m2_after/function_step7.png>)、[class step6](<../../../output/m3_8/m2_after/class_step6.png>)、[class step7](<../../../output/m3_8/m2_after/class_step7.png>)
+- 零像素差异证据：[m2_regression.json](<../../../output/m3_8/m2_regression.json>)
 
 实际比较结果：
 

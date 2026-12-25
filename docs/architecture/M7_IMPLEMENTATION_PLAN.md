@@ -96,9 +96,7 @@ M7-0
 - `docs/architecture/M7_ARCHITECTURE.md`
 - `docs/architecture/M7_IMPLEMENTATION_PLAN.md`
 - `docs/architecture/M7_ARCHITECTURE_DECISIONS.md`
-- `docs/reports/M7_ARCHITECTURE_REPORT.md`
-- `docs/reports/M7_PRE_IMPLEMENTATION_REVIEW.md`
-- `docs/reports/M7_FINAL_DOCUMENT_REVIEW.md`
+- `docs/archive/M7_DESIGN_REVIEWS.md`（原 3 份设计审查报告的合并归档）
 
 ### 验收
 

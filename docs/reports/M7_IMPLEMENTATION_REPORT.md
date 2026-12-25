@@ -1,6 +1,6 @@
 # M7 实施报告（M7-1 / M7-2 / M7-3）
 
-> 对应任务：[M7.md](../../../Users/40497/Desktop/M7.md) 与 M7 架构/计划/ADR/最终审查报告。  
+> 对应任务：`C:\Users\40497\Desktop\M7.md`（仓库外任务文件）与 M7 架构/计划/ADR（最终审查过程记录见 `docs/archive/M7_DESIGN_REVIEWS.md`）。  
 > 本轮完成 M7-1、M7-2、M7-3 的实际代码与测试；未实现 M7-4/4A、M7-5、M7-6、M7-7。  
 > 未修改 `.env`、API Key、历史运行数据或 M1～M6 既有测试基线。
 

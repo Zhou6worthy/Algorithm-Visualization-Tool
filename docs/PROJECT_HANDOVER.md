@@ -241,9 +241,10 @@ $env:ALGOVIZ_M7_ANALYSIS = 'on'   # off/未设 = 404，旧流程完全不受影�
 - 架构：`docs/architecture/M7_ARCHITECTURE.md`（2.7 证据契约、5.6.2 映射表、5.7 审核生命周期是必读节）
 - 计划：`docs/architecture/M7_IMPLEMENTATION_PLAN.md`（阶段依赖、4A 硬门槛、第 16 节试点用例）
 - 决策：`docs/architecture/M7_ARCHITECTURE_DECISIONS.md`（ADR-001～017）
-- 报告：`docs/reports/M7_IMPLEMENTATION_REPORT.md`（M7-1/2/3 实施细节）→ `M7_FINAL_DOCUMENT_REVIEW.md`（最终一致性审查，冲突时以它为准）→ `M7_PRE_IMPLEMENTATION_REVIEW.md` → `M7_ARCHITECTURE_REPORT.md`（最旧）
+- 报告：`docs/reports/M7_IMPLEMENTATION_REPORT.md`（M7-1/2/3 实际完成内容与测试结果）
+- 设计阶段审查过程记录：`docs/archive/M7_DESIGN_REVIEWS.md`（已合并归档，仅供追溯）
 
-**M1～M6**：`docs/reports/M*_REPORT/IMPLEMENTATION_REPORT.md`、`docs/architecture/M3/M5/M6_*.md`
+**M1～M6**：历史报告与早期架构文档已归档至 `docs/archive/`（见 `docs/archive/README.md`）
 
 **总索引**：`docs/README.md`
 

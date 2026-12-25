@@ -49,11 +49,10 @@ output/                  生成产物与回归证据（不参与源码发布）
 ## 文档
 
 - [文档索引](docs/README.md)
-- [M5 需求](docs/requirements/M5.md)
-- [M5 实施报告](docs/reports/M5_IMPLEMENTATION_REPORT.md)
-- [M5 架构审查](docs/architecture/M5_ARCHITECTURE_REVIEW.md)
-- [M4 实施报告](docs/reports/M4_IMPLEMENTATION_REPORT.md)
-- [M3-6～M3-8 实施报告](docs/reports/M3_6_TO_M3_8_IMPLEMENTATION_REPORT.md)
+- [项目交接文档](docs/PROJECT_HANDOVER.md)
+- [M7 架构设计](docs/architecture/M7_ARCHITECTURE.md)
+- [M7 实施报告](docs/reports/M7_IMPLEMENTATION_REPORT.md)
+- [归档文档说明（M1～M6 历史资料）](docs/archive/README.md)
 
 ## 测试
 

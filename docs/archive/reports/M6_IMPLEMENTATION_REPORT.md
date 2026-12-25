@@ -413,20 +413,20 @@ elapsed 15.81s
 
 证据：
 
-- [M6 browser_check.json](../../output/m6/browser_check.json)
-- [M5 browser_check.json](../../output/m5/browser_check.json)
-- [M6 截图目录](../../output/m6/screenshots)
+- [M6 browser_check.json](../../../output/m6/browser_check.json)
+- [M5 browser_check.json](../../../output/m5/browser_check.json)
+- [M6 截图目录](../../../output/m6/screenshots)
 
 ### 7.4 截图
 
-- [01 组件实验室总览](../../output/m6/screenshots/01_gallery_overview.png)
-- [02 真实树执行](../../output/m6/screenshots/02_real_tree.png)
-- [03 真实 Dijkstra 带权图 + 路径](../../output/m6/screenshots/03_real_dijkstra.png)
-- [04 真实背包 DP 表](../../output/m6/screenshots/04_real_dp.png)
-- [05 协议示例 · 栈](../../output/m6/screenshots/05_stack_sample.png)
-- [06 多组件组合](../../output/m6/screenshots/06_multi_components.png)
-- [07 播放控制](../../output/m6/screenshots/07_playback.png)
-- [08 主工作台入口](../../output/m6/screenshots/08_workbench_link.png)
+- [01 组件实验室总览](../../../output/m6/screenshots/01_gallery_overview.png)
+- [02 真实树执行](../../../output/m6/screenshots/02_real_tree.png)
+- [03 真实 Dijkstra 带权图 + 路径](../../../output/m6/screenshots/03_real_dijkstra.png)
+- [04 真实背包 DP 表](../../../output/m6/screenshots/04_real_dp.png)
+- [05 协议示例 · 栈](../../../output/m6/screenshots/05_stack_sample.png)
+- [06 多组件组合](../../../output/m6/screenshots/06_multi_components.png)
+- [07 播放控制](../../../output/m6/screenshots/07_playback.png)
+- [08 主工作台入口](../../../output/m6/screenshots/08_workbench_link.png)
 
 ## 8. Two Sum / Binary Search 回归
 

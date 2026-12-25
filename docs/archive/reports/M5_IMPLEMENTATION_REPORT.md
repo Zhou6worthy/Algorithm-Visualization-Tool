@@ -352,7 +352,7 @@ elapsed 14.78s
 
 机器结果：
 
-- [browser_check.json](../../output/m5/browser_check.json)
+- [browser_check.json](../../../output/m5/browser_check.json)
 
 ### 7.4 M4 回归
 
@@ -396,22 +396,22 @@ mean RGB diff = [0.0, 0.0, 0.0]
 diff bbox = null
 ```
 
-证据：[m2_regression.json](../../output/m5/m2_regression.json)
+证据：[m2_regression.json](../../../output/m5/m2_regression.json)
 
 ## 8. 真实使用截图
 
-- [01 二分查找项目 · VisualPlan](../../output/m5/screenshots/01_binary_project.png)
-- [02 真实执行 · 搜索区间](../../output/m5/screenshots/02_binary_execution.png)
-- [03 命中步骤 · 教学提示](../../output/m5/screenshots/03_binary_hint.png)
-- [04 切换二分用例 · step 0](../../output/m5/screenshots/04_binary_case_switch.png)
-- [05 刷新恢复 · 动态组件](../../output/m5/screenshots/05_binary_after_refresh.png)
-- [06 回到 Two Sum · hash_map](../../output/m5/screenshots/06_two_sum_regression.png)
-- [07 未知组件 · 明确错误](../../output/m5/screenshots/07_unknown_component.png)
-- [关键截图拼图](../../output/m5/screenshots/contact_sheet.png)
+- [01 二分查找项目 · VisualPlan](../../../output/m5/screenshots/01_binary_project.png)
+- [02 真实执行 · 搜索区间](../../../output/m5/screenshots/02_binary_execution.png)
+- [03 命中步骤 · 教学提示](../../../output/m5/screenshots/03_binary_hint.png)
+- [04 切换二分用例 · step 0](../../../output/m5/screenshots/04_binary_case_switch.png)
+- [05 刷新恢复 · 动态组件](../../../output/m5/screenshots/05_binary_after_refresh.png)
+- [06 回到 Two Sum · hash_map](../../../output/m5/screenshots/06_two_sum_regression.png)
+- [07 未知组件 · 明确错误](../../../output/m5/screenshots/07_unknown_component.png)
+- [关键截图拼图](../../../output/m5/screenshots/contact_sheet.png)
 
-![Binary Search 动态装配](../../output/m5/screenshots/02_binary_execution.png)
+![Binary Search 动态装配](../../../output/m5/screenshots/02_binary_execution.png)
 
-![Two Sum 回归](../../output/m5/screenshots/06_two_sum_regression.png)
+![Two Sum 回归](../../../output/m5/screenshots/06_two_sum_regression.png)
 
 ## 9. 已实现 / 已测试 / 已浏览器验证 / 未实现
 
