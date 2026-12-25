@@ -1,0 +1,13 @@
+[
+  {"case_id":"empty","name":"空串","input_data":{"s":""},"expected_output":true},
+  {"case_id":"one_pair","name":"单对","input_data":{"s":"()"},"expected_output":true},
+  {"case_id":"several_pairs","name":"并列括号","input_data":{"s":"()[]{}"},"expected_output":true},
+  {"case_id":"mismatch","name":"类型不匹配","input_data":{"s":"(]"},"expected_output":false},
+  {"case_id":"crossed","name":"交叉不匹配","input_data":{"s":"([)]"},"expected_output":false},
+  {"case_id":"nested","name":"嵌套","input_data":{"s":"{[]}"},"expected_output":true},
+  {"case_id":"unclosed","name":"未闭合","input_data":{"s":"("},"expected_output":false},
+  {"case_id":"early_close","name":"空栈早退","input_data":{"s":")"},"expected_output":false},
+  {"case_id":"left_only","name":"多个未闭合","input_data":{"s":"((("},"expected_output":false},
+  {"case_id":"deep_nested","name":"深度嵌套","input_data":{"s":"([{}])"},"expected_output":true},
+  {"case_id":"non_brackets","name":"非括号字符","input_data":{"s":"abc"},"expected_output":false}
+]

@@ -187,7 +187,7 @@ python scripts/m5_browser_check.py
 
 尚未完成（按计划属后续阶段）：
 
-- M7-4A 语义证据验证与播放器集成（`PlanInterpreter` / `ProjectionPlan` / `PlanTraceAdapter` 尚未实现）；
+- M7-4C Longest Substring（two pointers / sliding window / set）；
 - M7-5 分析运行集成（`AnalysisRunService` 未实现；`runs` 追溯列已迁移但未写入）；
 - M7-6 浏览器 E2E / 安全回归；
 - M7-7 AI 测试用例建议（明确推迟 M8）；
@@ -201,15 +201,31 @@ python scripts/m5_browser_check.py
 4. `InputBinder` 不支持 keyword-only/`*args`/`**kwargs`（文档明确不支持，非缺陷）。
 5. `runs` 追溯列已迁移但 M7-5 前不会被写入，避免与旧 run 路径冲突。
 
-## 9. M7-4A 是否具备开始条件
+## 9. M7-4A 与 M7-4B（已完成）
 
-**具备。** M7-4A 的前置依赖已就绪：
+### M7-4A
 
-- `SemanticPlan / SemanticRule / Projection / SemanticKind` 协议已冻结；
-- `SemanticPlanValidator`（映射表校验）已实现；
-- `InputBinder` 支持 Valid Parentheses 的 `def is_valid(s)` + `{"s": "..."}`；
-- 真实执行链路（`M1Executor.run_function` + `ProfileCaseRunner`）保持不变，可插入手写 plan；
-- `StringView / StackView / Variables / CodeView / OperationBanner` 与 `MissingDataView` 已在 M6 就绪；
-- 4A 硬门槛（4A-1 语义证据 + 4A-2 播放集成）仍按文档执行，不因 M7-1..3 完成而提前跳过。
+- 新增 `PlanInterpreter`：SemanticPlan 规则只解释真实事件；after 必须由 `after_event_id` 指向的同 frame 下一事件确认；缺 core 时撤下所有专用步骤并只保留真实 line 事件的 L0 步骤。
+- 新增 `ProjectionPlan` 与 `PlanTraceAdapter`：由真实 locals 生成 `VisualState` / `AnimationStep`，固定 SemanticKind 到 StepType 映射，并保留执行证据 ID。
+- 统一 fixture：有效括号手写计划、真实源码、11 组输入。
+- 4A-1 新增 13 项 pytest 验收全绿；覆盖 stack push/pop/compare/return、真实 before/after、core 缺失降级。
+- 4A-2 在真实 Edge 中挂载现有 `VisualHost` / StringView / StackView / Variables / CodeView / OperationBanner；9 项浏览器检查通过，包括步进同步和缺失 stack 的 `MissingDataView`。
 
-下一步应先实现 4A-1（手写 Valid Parentheses `SemanticPlan` + `PlanInterpreter` + `ProjectionPlan` + `PlanTraceAdapter`），通过后再进入 4A-2。
+### M7-4B
+
+- 新增 `PatternPlanSynthesizer`，基于 AST `CodeFeatures` 保守识别 stack、array scan、hash lookup/insert；不生成代码、不执行代码。
+- 所有生成计划都经过 `SemanticPlanValidator`，并复用 4A `PlanInterpreter`。
+- 新增模式测试覆盖正例、无支持结构反例、真实执行事件证据和 after 约束。
+
+### 本轮回归
+
+- 后端全量 pytest：全绿（仅既有 `audioop` DeprecationWarning 与 `TestCasePayload` 收集告警）。
+- 前端 Vitest：30 passed。
+- Vue 类型检查：通过；生产构建：通过。
+- M7-4A Edge 浏览器：9 checks passed。
+
+下一步为 M7-4C（Longest Substring：two pointers / sliding window / set）。
+
+## 10. M7-4A 开始条件（历史记录）
+
+交接时，M7-4A 的前置协议、校验器、输入绑定和 M6 播放组件已具备；随后完成了 4A-1 与 4A-2，结果记录在第 9 节。

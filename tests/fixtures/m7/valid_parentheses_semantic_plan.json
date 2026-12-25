@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "valid_parentheses_teacher_v1",
+  "source": "teacher",
+  "primary_visual_kind": "string",
+  "projections": [
+    {"target": "array", "values_var": "s"},
+    {"target": "stack", "items_var": "stack"},
+    {"target": "variables", "names": ["ch", "stack"]}
+  ],
+  "rules": [
+    {
+      "rule_id": "stack_push",
+      "priority": 10,
+      "criticality": "auxiliary",
+      "trigger": {"event_types": ["line"], "lines": [6], "changed_any": ["stack"]},
+      "op_kind": "stack_push",
+      "value_vars": ["stack"],
+      "description": "左括号入栈",
+      "confidence": 1.0,
+      "require_changed": ["stack"],
+      "requires_after": true
+    },
+    {
+      "rule_id": "stack_pop",
+      "priority": 10,
+      "criticality": "auxiliary",
+      "trigger": {"event_types": ["line"], "lines": [10], "changed_any": ["stack"]},
+      "op_kind": "stack_pop",
+      "value_vars": ["stack"],
+      "description": "匹配右括号并弹出栈顶",
+      "confidence": 1.0,
+      "require_changed": ["stack"],
+      "requires_after": true
+    },
+    {
+      "rule_id": "compare_closing",
+      "priority": 5,
+      "criticality": "auxiliary",
+      "trigger": {"event_types": ["line"], "lines": [11]},
+      "op_kind": "compare",
+      "value_vars": ["top", "ch"],
+      "description": "比较栈顶括号与当前右括号",
+      "confidence": 1.0,
+      "requires_after": false
+    },
+    {
+      "rule_id": "return_value",
+      "priority": 1,
+      "criticality": "core",
+      "trigger": {"event_types": ["return"]},
+      "op_kind": "return",
+      "value_vars": [],
+      "description": "函数返回真实结果",
+      "confidence": 1.0,
+      "requires_after": false
+    }
+  ],
+  "required_core_rules": ["return_value"],
+  "step_type_map": [
+    {"semantic_kind": "stack_push", "step_type": "push"},
+    {"semantic_kind": "stack_pop", "step_type": "pop"},
+    {"semantic_kind": "compare", "step_type": "compare"},
+    {"semantic_kind": "return", "step_type": "return"}
+  ],
+  "generic_fallback": true,
+  "confidence": 1.0,
+  "warnings": []
+}

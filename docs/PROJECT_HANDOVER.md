@@ -1,7 +1,7 @@
 # AlgoViz 项目交接文档
 
 > 生成时间：2026-12-25  
-> 当前里程碑：M7-1 / M7-2 / M7-3 已完成（M7 半程），M7-4A 是下一个硬门槛。  
+> 当前里程碑：M7-4A 与 M7-4B 已完成，下一步为 M7-4C。
 > 本文是唯一的总览入口，细节以各里程碑报告为准（见文末索引）。
 
 ## 一、项目是什么
@@ -49,8 +49,8 @@ M7 🔶 AI 自动分析与可视化生成
      M7-1  ✅ 分析协议 / CanonicalHasher / InputBinder / CodeFeatures / AnalysisStore / feature flag
      M7-2  ✅ LLM 分析 + 校验 + 分项审核 API
      M7-3  ✅ 组件匹配 + VisualPlan 生成 + 组合校验
-     M7-4A ⬜ 手写 SemanticPlan 语义证据验证（4A-1）+ 播放集成（4A-2）  ← 下一个硬门槛
-     M7-4B ⬜ PatternPlanSynthesizer（stack/array/hash）
+     M7-4A ✅ 手写 SemanticPlan 语义证据验证（4A-1）+ 真实 Edge 播放集成（4A-2）
+     M7-4B ✅ PatternPlanSynthesizer（stack/array/hash）
      M7-4C ⬜ Longest Substring（two pointers/sliding window/set）
      M7-4D ⬜ LLMPlanProposer（可选增强，默认关闭，不参与验收）
      M7-5  ⬜ 分析运行集成（确认后真实执行 + Run 追溯）
@@ -73,7 +73,7 @@ M8+  ⬜ 未规划（L3 树/图/DP 自动投影、L4 递归调用栈、测试用
 
 ### ⚠️ 重要的仓库状态事实
 
-**整个 M6 + M7 产出目前全部未提交 Git。** 仓库只有一个早期提交 `fb70990`，工作树里有约 87 项改动/未跟踪文件（M6 组件体系 + M7 全部代码 + 全部文档）。接手后第一件事建议是分批提交（先 `algoviz/` 协议与组件，再 `frontend/`，再 `docs/`），保持可回滚。
+交接时工作树干净。当前 M7-4A/4B 新增改动尚未提交，包含后端计划解释/合成、浏览器 fixture 与验收测试。
 
 ## 四、已完成工作明细
 
@@ -171,27 +171,18 @@ PUT  /analyses/{id}                   教师编辑（revision 乐观锁）
 
 ## 六、未来工作方向
 
-### 最近：M7-4A（下一个动作，硬门槛）
+### M7-4A（已通过）
 
-**前置条件已全部就绪**（协议冻结、`SemanticPlanValidator`、`InputBinder` 支持有效括号、真实执行链路可插、`StringView/StackView/Variables/CodeView/OperationBanner/MissingDataView` 都在）。
+4A-1 覆盖 11 组真实有效括号执行、语义证据、before/after 与 core 缺失 L0 降级；4A-2 在真实 Edge 中验证五个现有组件、逐步播放、证据 ID 和缺失 stack 的 `MissingDataView`。完整结果见 `docs/reports/M7_IMPLEMENTATION_REPORT.md`。
 
-**4A-1 语义证据（只依赖 M7-1，可立即开始）**：
-- 实现 `algoviz/analysis/plan_interpreter.py`（`SemanticPlan` + 真实事件 → `SemanticOperation[]`，接口与 `TwoSumSemanticTracer.analyze(generic, static, context)` 一致，可直接插进 `M1Executor.run_function`）；
-- 实现 `algoviz/analysis/projection.py`（before/after locals → `VisualState`）；
-- 实现 `algoviz/analysis/trace_planner.py`（`ExecutionTrace` + plan → `AnimationTrace`，遵守证据契约：after 只能来自 `after_event_id` 同 frame 下一事件，绝不跨 frame、不从 call 读 after）；
-- 手写 `tests/fixtures/m7/valid_parentheses_semantic_plan.json`（`source="teacher"`，只用 `STACK_PUSH/STACK_POP/COMPARE/RETURN`）；
-- 11 组统一用例 `tests/fixtures/m7/valid_parentheses_cases.json`（含 `"abc"→False`，示例代码用修正版——非括号字符走 else 分支返回 False，否则 `pairs[ch]` 会 KeyError）；
-- 验收：0 core gap、每步 before/after 与事件一致、core 缺失时 withholds 语义步骤只播 L0。
+4A-1 的 11 组有效括号用例、核心缺失降级与证据检查通过；4A-2 的真实 Edge fixture 检查覆盖五组件、步进同步、证据 ID 与缺失 stack 降级。硬门槛已通过。
 
-**4A-2 播放集成（依赖 M7-3，必须真实 Edge 浏览器，不能用单测绕过）**：
-- 用审核确认后的 VisualPlan + 现有 Vue 播放器播放真实 trace；
-- 验收：五组件真实渲染、缺 stack 显示 `MissingDataView`、刷新可恢复。
+### M7-4B（已通过）
 
-**失败时必须停止 4B/4C/4D 和 M7-5 语义路径，回证据契约/投影/协议修订。**
+`PatternPlanSynthesizer` 已实现 stack / array scan / hash lookup+insert 的确定性识别，生成计划会通过 `SemanticPlanValidator`；合成计划复用 M7-4A 的解释器，不执行用户代码。后端全量回归、前端类型检查、前端单测及生产构建通过。
 
-### 中期：M7-4B → 4C → M7-5 → M7-6
+### 下一步：M7-4C → M7-5 → M7-6
 
-- **4B**：`PatternPlanSynthesizer`，只做 stack/array/hash 三类模式（**queue 明确不做**，M6 有 QueueView ≠ M7 承诺队列语义；`QUEUE_ENQUEUE/DEQUEUE` 不加入 SemanticKind）；
 - **4C**：Longest Substring（two pointers/sliding window/set；set 差异用 before/after 集合差，不依赖排序列表推断插入顺序；`SetState.items` 是字符串，混合类型碰撞要记 gap）；
 - **M7-5**：`workbench/analysis_run_service.py`（`AnalysisRunService`：确认校验 → `DynamicAlgorithmProfile` → 复用 `ProfileCaseRunner` 真实执行 → 写 Run 追溯字段 + 每 case `SemanticRunReport`）；注意 **不创建** `workbench/analysis_service.py`（架构文档明确禁止，避免双 AnalysisService）；
 - **M7-6**：浏览器 E2E（分项审核/stale/outdated/GENERIC 徽标/feature flag off 回归）、提示注入测试、全量回归。
@@ -205,12 +196,10 @@ PUT  /analyses/{id}                   教师编辑（revision 乐观锁）
 
 ### 已知技术风险（接手者优先评估）
 
-1. **4A 证据是否足够**：`locals_before/after` 对栈 push/pop 是否够用，只有 4A-1 能证明（这是设硬门槛的原因）；
-2. core/auxiliary 规则划分靠模式定义，4A/4B fixture 验证前不可靠；
-3. `SetState.items` 字符串化在混合类型集合上可能碰撞；
-4. LLM 输出仍有截断/枚举幻觉风险（有降级，但准确率依赖提示词维护——改 schema 时记得同步 `prompts.py` 的 SCHEMA_HINT）；
-5. 有限布局只有主结构+一个辅助结构，第三个结构组件会被丢弃（有意为之，防止信息过载）；
-6. 全部 M6/M7 产出未提交 Git。
+1. `SetState.items` 字符串化在混合类型集合上可能碰撞，4C 必须记录 gap；
+2. LLM 输出仍有截断/枚举幻觉风险（有降级；改 schema 时同步 `prompts.py` 的 SCHEMA_HINT）；
+3. 有限布局只有主结构+一个辅助结构，第三个结构组件会被丢弃；
+4. 当前 M7-4A/4B 改动尚未提交 Git。
 
 ## 七、常用命令速查
 
@@ -250,4 +239,4 @@ $env:ALGOVIZ_M7_ANALYSIS = 'on'   # off/未设 = 404，旧流程完全不受影�
 
 ---
 
-**一句话交接**：M1～M6 是可靠的地基（真实执行 + 27 组件能力体系），M7-1/2/3 让"AI 分析 → 教师分项审核 → 组件方案"链路跑通了；下一步 M7-4A 用手写的有效括号 SemanticPlan 证明"声明式计划 + 真实事件"这条路线成立——成了就铺 4B/4C/M7-5，不成立就回协议层修，绝不在假设上堆代码。
+**一句话交接**：M7-4A 已用手写有效括号计划和真实 Edge 播放通过硬门槛；M7-4B 已覆盖 stack/array/hash 确定性计划合成。下一步实现 M7-4C 的 Longest Substring（two pointers / sliding window / set）。

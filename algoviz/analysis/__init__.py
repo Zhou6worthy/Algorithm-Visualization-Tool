@@ -5,10 +5,14 @@ from .code_features import CodeFeatureAnalyzer
 from .combination import ComponentCombinationValidator
 from .input_binder import InputBinder
 from .matcher import ComponentMatcher
+from .plan_interpreter import PlanInterpreter
+from .plan_synthesizer import PatternPlanSynthesizer
+from .projection import ProjectionPlan
 from .service import AnalysisService
 from .review import AnalysisReviewService
 from .store import AnalysisStore
 from .validator import AnalysisValidator, SemanticPlanValidator
+from .trace_planner import PlanTraceAdapter
 
 __all__ = [
     "AlgorithmAnalyzer",
@@ -21,5 +25,9 @@ __all__ = [
     "ComponentCombinationValidator",
     "ComponentMatcher",
     "InputBinder",
+    "PlanInterpreter",
+    "PatternPlanSynthesizer",
+    "PlanTraceAdapter",
+    "ProjectionPlan",
     "SemanticPlanValidator",
 ]
